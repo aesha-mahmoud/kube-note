@@ -10,11 +10,9 @@ spec:
         app: notes-migrate
     spec:
       restartPolicy: Never
-      imagePullSecrets:
-        - name: gitlab-registry
       containers:
         - name: migrate
-          image: ghcr.io/aesha-mahmoud/notes-api:v1
+          image: ghcr.io/aesha-mahmoud/notes-api:latest
           command: ["node", "src/migrate.js"]
           env:
             - name: DATABASE_URL
