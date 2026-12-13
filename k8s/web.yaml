@@ -13,11 +13,9 @@ spec:
       labels:
         app: notes-web
     spec:
-      imagePullSecrets:
-        - name: gitlab-registry
       containers:
         - name: web
-          image: ghcr.io/aesha-mahmoud/notes-web:v1
+          image: ghcr.io/aesha-mahmoud/notes-web:latest
           imagePullPolicy: IfNotPresent
           livenessProbe:
             httpGet: {path: /, port: 8080}
