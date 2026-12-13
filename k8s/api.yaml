@@ -13,11 +13,9 @@ spec:
       labels:
         app: notes-api
     spec:
-      imagePullSecrets:
-        - name: gitlab-registry
       containers:
         - name: api
-          image: ghcr.io/aesha-mahmoud/notes-api:v1
+          image: ghcr.io/aesha-mahmoud/notes-api:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
@@ -32,11 +30,11 @@ spec:
             httpGet: {path: /healthz, port: 8080}
             periodSeconds: 10
             timeoutSeconds: 2
-            failureThreshold: 3       # restart after ~30 s of failure
+            failureThreshold: 3       
           readinessProbe:
             httpGet: {path: /readyz, port: 8080}
             periodSeconds: 5
-            timeoutSeconds: 5         # /readyz checks Postgres+Redis, 2 s each
+            timeoutSeconds: 5         
             failureThreshold: 2
           env:
             - name: DATABASE_URL
