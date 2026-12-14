@@ -75,4 +75,20 @@ jobs:
         run: |
           docker compose -f docker-compose.prod.yml pull
           docker compose -f docker-compose.prod.yml up -d
+
+
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fs http://localhost:8080/api/version; then
+              echo
+              echo "App is healthy"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "App did not become healthy"
+          docker compose -f docker-compose.prod.yml ps -a
+          exit 1
           
