@@ -14,25 +14,25 @@ services:
     healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 20 }
 
   migrate:                      # one-shot -> becomes a Kubernetes Job
-    image: ghcr.io/aesha-mahmoud/notes-api:latest
+    image: ghcr.io/aesha-mahmoud/notes-api:${TAG:-latest}
     command: ["node", "src/migrate.js"]
     environment: { DATABASE_URL: "postgresql://notes:notes@postgres:5432/notes" }
     depends_on: { postgres: { condition: service_healthy } }
     restart: "no"
 
   api:
-    image: ghcr.io/aesha-mahmoud/notes-api:latest
+    image: ghcr.io/aesha-mahmoud/notes-api:${TAG:-latest}
     environment:
       DATABASE_URL: postgresql://notes:notes@postgres:5432/notes
       REDIS_URL: redis://redis:6379
-      APP_VERSION: v1
+      APP_VERSION: ${TAG:-latest}
       APP_COLOR: blue
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
 
   web:
-    image: ghcr.io/aesha-mahmoud/notes-web:latest
+    image: ghcr.io/aesha-mahmoud/notes-web:${TAG:-latest}
     environment: { API_URL: "http://api:8080" }
     ports: ["127.0.0.1:8080:8080"]
     depends_on: [api]
