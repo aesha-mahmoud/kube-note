@@ -27,6 +27,7 @@ services:
       REDIS_URL: redis://redis:6379
       APP_VERSION: ${TAG:-latest}
       APP_COLOR: blue
+      FAIL_RATE: 1
     depends_on:
       migrate: { condition: service_completed_successfully }
       redis: { condition: service_healthy }
